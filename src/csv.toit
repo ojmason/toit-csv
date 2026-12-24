@@ -76,8 +76,10 @@ read-csv-field_ data/ByteArray pos/int -> List:
     char = read-next-char_ data pos
     if state == 0:
       if char == EOL_ or char == EOF_:
-        return [true, pos, ""]
-      if char == QUOTE_:
+        // An empty field at the end of the line.
+        end = pos
+        new-state = 7
+      else if char == QUOTE_:
         start++
         new-state = 1
       else:

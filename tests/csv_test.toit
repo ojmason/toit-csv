@@ -78,3 +78,13 @@ main:
   expect.expect-list-equals
     ["double quote\""]
     read-csv-line "\"double quote\"\"\"".to-byte-array
+
+  print "empty last field"
+  ["\n", "\r\n"].do: | eol/string |
+    data := "a,b$(eol)1,$(eol)3,4$(eol)5,".to-byte-array
+    expect.expect-list-equals
+      [["a", "b"], ["1", ""], ["3", "4"], ["5", ""]]
+      read-csv-data data
+    expect.expect-list-equals
+      [{"a": "1", "b": ""}, {"a": "3", "b": "4"}, {"a": "5", "b": ""}]
+      read-csv-data --header data
